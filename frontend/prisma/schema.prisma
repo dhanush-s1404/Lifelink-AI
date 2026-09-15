@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../backend/generated/prisma-client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id    String   @id @default(uuid())
+  email String   @unique
+  role  String   @default("user")
+  emergencies Emergency[]
+}
+
+model MFASettings {
+  userId   String   @id
+  user     User    @relation(fields: [userId], references: [id])
+  enabled  Boolean  @default(false)
+  method   String   @default("totp")
+}
+
+model Emergency {
+  id        String   @id @default(uuid())
+  owner     User     @relation(fields: [ownerId], references: [id])
+  ownerId   String
+}

@@ -89,10 +89,6 @@ cp .env.example .env
 docker compose up --build
 ```
 
- Frontend: http://localhost:3000
- Backend API / Swagger: http://localhost:8000/docs
- MinIO console: http://localhost:9001
-
 See [docs/deployment/docker.md](docs/deployment/docker.md) for details.
 
 ## API Surface (implemented)
@@ -124,4 +120,4 @@ Interactive docs: `http://localhost:8000/docs` (Swagger UI).
 
 Proprietary / all rights reserved.
 
- opencode -s ses_f9dfcba96ffeITrC5WTCaIqyga
+opencode -s ses_f5adaadecffes5s0Xtk9QW7hnE

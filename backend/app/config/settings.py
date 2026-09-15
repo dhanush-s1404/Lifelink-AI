@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     postgres_user: str = "lifelink"
     postgres_password: str = ""
     postgres_db: str = "lifelink"
-    database_url: str = "postgresql+asyncpg://lifelink:@localhost:5432/lifelink"
+    database_url: str = ""
 
     # Redis
     redis_host: str = "redis"
