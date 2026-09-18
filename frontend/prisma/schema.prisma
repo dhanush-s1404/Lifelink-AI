@@ -5,7 +5,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url      = "postgresql://lifelink:change_me_postgres_password@localhost:5432/lifelink"
 }
 
 model User {
@@ -13,6 +13,7 @@ model User {
   email String   @unique
   role  String   @default("user")
   emergencies Emergency[]
+  mfaSettings MFASettings?  @relation()
 }
 
 model MFASettings {

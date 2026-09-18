@@ -45,3 +45,8 @@ data/
 
 # MinIO data
 infrastructure/minio-data/
+
+# Prisma
+.prisma/
+prisma/
+generated/
