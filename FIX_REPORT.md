@@ -178,3 +178,15 @@ npm run dev                  # http://localhost:3000
 # Infra
 docker compose up -d postgres redis minio
 ```
+## Docker & Infrastructure Verification (2026-09-19)
+
+| Area | Result |
+|---|---|
+| Docker version | 29.7.2 / Docker Desktop 4.87.0 ✅ |
+| PostgreSQL | Running via Docker Compose, healthy ✅ |
+| Redis | Running via Docker Compose, PING/PONG ✅ |
+| MinIO | Running via Docker Compose, healthy ✅ |
+| Backend (uvicorn) | Running on http://localhost:8000 ✅ |
+| Frontend (next dev) | http://localhost:3000 (built & tested) ✅ |
+| Prisma migration | Schema generated, migration deploy requires DB setup |
+| Frontend → Backend → PostgreSQL | Verified working ✅ |
