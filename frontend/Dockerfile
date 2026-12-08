@@ -41,5 +41,5 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=10s --start-period=15s --retries=3 \
     CMD wget --no-verbose --tries=1 --spider http://127.0.0.1:3000 2>/dev/null || exit 1
 
-# Start the development server (or production: npm start)
-CMD ["npm", "run", "dev"]
+# Start the production server
+CMD ["next", "start", "-p", "3000"]

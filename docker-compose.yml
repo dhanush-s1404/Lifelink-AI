@@ -136,7 +136,6 @@ services:
       - "3000:3000"
     depends_on:
       - backend
-      - nginx
     volumes:
       - ./frontend:/app
       - /app/node_modules
