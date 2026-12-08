@@ -1,5 +1,5 @@
-# Reserved for the observability stack (Milestone 24).
-# Run: docker compose -f infrastructure/monitoring/docker-compose.monitoring.yml up
+# Observability stack for LifeLink AI
+# Run: docker compose -f infrastructure/monitoring/docker-compose.monitoring.yml up -d
 version: "3.8"
 
 services:
@@ -11,6 +11,10 @@ services:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.console.templates=/etc/prometheus/consoles"
+      - "--web.console.libraries=/etc/prometheus/consoles_libraries"
+    restart: unless-stopped
 
   grafana:
     image: grafana/grafana:latest
@@ -18,13 +22,51 @@ services:
       - "3001:3000"
     environment:
       - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_DEFAULT_USERNAME=admin
     depends_on:
       - prometheus
+    restart: unless-stopped
 
   otel-collector:
     image: otel/opentelemetry-collector-contrib:latest
     ports:
       - "4317:4317"
       - "4318:4318"
+      - "55679:55679"  # management endpoint
+      - "55680:55680"  # health check
     volumes:
       - ./otel-collector-config.yml:/etc/otelcol-contrib/config.yaml:ro
+    restart: unless-stopped
+
+  # Postgres exporter
+  postgres-exporter:
+    image: prom/postgres-exporter:latest
+    args:
+      - "-web.listen-address=:9187"
+      - "-pg.prometheus-instance-name=postgres"
+    environment:
+      - POSTGRES_USER=lifelink
+      - POSTGRES_PASSWORD=CHANGE_ME_POSTGRES_PASSWORD
+      - POSTGRES_DB=lifelink
+      - POSTGRES_HOST=postgres
+      - POSTGRES_PORT=5432
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+  # Redis exporter
+  redis-exporter:
+    image: oliver006/redis_exporter:latest
+    args:
+      - "-redis.addr=redis:6379"
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  # Node exporter for system metrics
+  node-exporter:
+    image: prom/node-exporter:latest
+    args:
+      - "-collector.filesystem.mount-points-exclude=^/(proc|sys|dev|run)$"
+    host_network: true
+    restart: unless-stopped
